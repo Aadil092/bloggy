@@ -1,0 +1,1 @@
+export const defaultArticle = "/assests/images/default/Article.png";
