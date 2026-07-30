@@ -68,10 +68,8 @@ export default function SearchArticlesDialog() {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger asChild>
-        <button type="button" className="btn" aria-label="Search articles">
-          <i className="ri-search-line text-2xl" />
-        </button>
+<DialogTrigger className="btn" aria-label="Search articles">
+        <i className="ri-search-line text-2xl" />
       </DialogTrigger>
 
       <DialogContent className="text-2xl text-white bg-[#050110] border border-gray-800 w-[95vw] max-w-2xl">

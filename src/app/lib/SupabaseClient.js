@@ -1,26 +1,27 @@
 import { createClient } from "@supabase/supabase-js";
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
-// Prevent build-time crashes on Vercel when env vars are not present yet.
-// If keys are missing, export a safe stub that throws only when used.
-const isConfigured = Boolean(supabaseUrl) && Boolean(supabaseKey);
+// Create a helper function for missing configuration
+function notConfigured() {
+  throw new Error(
+    "Supabase is not configured. Please set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY in .env.local"
+  );
+}
 
-export const supabase = isConfigured
-  ? createClient(supabaseUrl, supabaseKey)
-  : {
-      storage: {
-        from: () => {
-          throw new Error(
-            "Supabase is not configured on this environment. Set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY."
-          );
+// Export a real client if configured, otherwise a safe stub
+export const supabase =
+  supabaseUrl && supabaseAnonKey
+    ? createClient(supabaseUrl, supabaseAnonKey)
+    : {
+        from: notConfigured,
+        storage: {
+          from: notConfigured,
         },
-      },
-      from: () => {
-        throw new Error(
-          "Supabase is not configured on this environment. Set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY."
-        );
-      },
-    };
-
+        auth: {
+          signInWithPassword: notConfigured,
+          signUp: notConfigured,
+          signOut: notConfigured,
+        },
+      };
