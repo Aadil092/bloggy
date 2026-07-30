@@ -85,7 +85,7 @@ export default function ArticleDetailsPage() {
           ) : !article ? (
             <div className="mt-8 text-gray-400">Article not found.</div>
           ) : (
-            <article className="mt-8 rounded-2xl border border-white/10 bg-[#0b0b24] overflow-hidden">
+            <article className="mt-8 rounded-2xl border border-white/10 overflow-hidden">
               {article.image_url && (
                 <div className="relative h-72 md:h-96">
                   <Image
@@ -99,7 +99,7 @@ export default function ArticleDetailsPage() {
               )}
               <div className="p-7">
                 <div className="flex items-center justify-between gap-4 flex-wrap">
-                  <span className="text-xs bg-indigo-600/20 border border-indigo-400/30 text-indigo-200 px-3 py-1 rounded-full">
+                  <span className="text-xs bg-indigo-600/20 border border-indigo-400/30  px-3 py-1 rounded-full">
                     {article.category || "Uncategorized"}
                   </span>
                   <span className="text-xs text-gray-400">
@@ -119,7 +119,7 @@ export default function ArticleDetailsPage() {
                 <div className="mt-7 flex gap-3 flex-wrap items-center">
                   <Link
                     href={`/dashboard/article/edit/${article.id}`}
-                    className="px-5 py-2 rounded-xl bg-linear-to-r from-indigo-500/20 to-pink-500/20 border border-indigo-300/30 hover:opacity-90"
+                    className="px-5 py-2 rounded-xl  border border-indigo-300/30 hover:opacity-90"
                   >
                     Edit
                   </Link>

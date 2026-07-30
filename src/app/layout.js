@@ -31,9 +31,18 @@ export default function RootLayout({ children }) {
           dangerouslySetInnerHTML={{
             __html: `(() => {
               try {
-                const stored = localStorage.getItem('theme');
+                const canUseStorage = (() => {
+                  try {
+                    return !!window.localStorage;
+                  } catch {
+                    return false;
+                  }
+                })();
+
+                const stored = canUseStorage ? window.localStorage.getItem('theme') : null;
                 const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
                 const initial = stored || (systemPrefersDark ? 'dark' : 'light');
+
                 if (initial === 'dark') {
                   document.documentElement.classList.add('dark');
                 } else {

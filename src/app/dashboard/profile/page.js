@@ -60,7 +60,7 @@ export default function ProfilePage() {
   <div className="max-w-5xl mx-auto">
     <div className="rounded-2xl border border-gray-200 dark:border-white/10 overflow-hidden">
       <div className="h-32 md:h-30" />
-      <div className="px-6 md:px-10 -mt-14 pb-8 border border-gray-200 dark:border-white/10 bg-dots-animated rounded-2xl">
+      <div className="px-6 md:px-10 -mt-14 pb-8 border bg-dots-animated rounded-2xl">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
           <div>
             <h1 className="text-3xl md:text-4xl mt-5 font-bold">Edit Profile</h1>

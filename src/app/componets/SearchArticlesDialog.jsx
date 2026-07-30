@@ -118,7 +118,7 @@ export default function SearchArticlesDialog() {
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       {article.image_url ? (
-                        <div className="relative `w-[52px]` `h-[52px]` rounded-md overflow-hidden">
+                        <div className="relative w-52px h-52px rounded-md overflow-hidden">
                           <Image
                             src={article.image_url}
                             alt={article.title}
@@ -128,7 +128,7 @@ export default function SearchArticlesDialog() {
                           />
                         </div>
                       ) : (
-                        <div className="`w-[52px]` `h-[52px]`s rounded-md bg-linear-to-br from-indigo-500/20 to-pink-500/20" />
+                        <div className="w-52px h-52px rounded-md bg-linear-to-br from-indigo-500/20 to-pink-500/20" />
                       )}
 
                       <div className="min-w-0">
